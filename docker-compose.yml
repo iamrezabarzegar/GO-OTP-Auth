@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  # Our Go application service
+  app:
+    build: . # Build the image from the Dockerfile in the current directory
+    ports:
+      - "8080:8080" # Map host port 8080 to container port 8080
+    env_file:
+      - .env # Load environment variables from the .env file
+    depends_on:
+      - db
+      - redis
+    command: ["/app/server"] # Same as ENTRYPOINT in Dockerfile, ensures it runs
+
+  # Postgres database service
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: auth_db
+    ports:
+      - "5432:5432" # Map host port 5432 to container port 5432 for local DB tools
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Persist database data
+
+  # Redis cache service
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379" # Map host port 6379 to container port 6379
+
+# Define a volume for persisting Postgres data
+volumes:
+  postgres_data:
+
