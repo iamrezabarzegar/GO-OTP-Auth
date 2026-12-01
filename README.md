@@ -41,7 +41,7 @@ With Docker, from the repository root:
 
 ```sh
 cp .env.example .env
-docker-compose up --build
+docker compose up --build
 ```
 
 In a second terminal, create the `users` table with [golang-migrate](https://github.com/golang-migrate/migrate):
@@ -67,7 +67,7 @@ go run ./cmd/app
 curl -X POST localhost:8080/api/v1/auth/request-otp -H "Content-Type: application/json" -d '{"phone": "+15551234567"}'
 ```
 
-The code appears in the service log (`docker-compose logs app`) as `OTP for +15551234567: 123456`. Then:
+The code appears in the service log (`docker compose logs app`) as `OTP for +15551234567: 123456`. Then:
 
 ```sh
 curl -X POST localhost:8080/api/v1/auth/verify-otp -H "Content-Type: application/json" -d '{"phone": "+15551234567", "otp": "123456"}'
@@ -80,12 +80,14 @@ curl localhost:8080/api/v1/users/me -H "Authorization: Bearer <token from the pr
 go test ./...
 ```
 
-The two unit tests cover the code generator and the HMAC. The handlers, the service and the middleware have no automated tests; the whole flow was checked by hand against Redis 7.4 and PostgreSQL 15, as described in the report.
+The two unit tests cover the code generator and the HMAC. The handlers, the service and the middleware have no automated tests; the whole flow was checked end to end with a script against Redis 7.4 and PostgreSQL 15, as described in the report.
 
 ## Limitations
 
 - Verification attempts are not limited, so a code can be guessed by trying many values while it is valid; the report estimates how fast. Only code requests are rate-limited.
 - Two simultaneous requests with the correct code can both succeed, because the code is read and deleted in separate steps.
+- The request limit is keyed only by phone number, so anyone can block sign-in for a number for ten minutes by requesting three codes for it.
+- `GenerateOTP` relies on a 64-bit `int`; built for a 32-bit target it produces malformed codes.
 - Codes are logged, not delivered. Phone numbers are not validated or normalized.
 - Any signed-in user can list every user. Tokens cannot be revoked before they expire.
 - A malformed user ID returns 500 instead of 400, and an empty search returns `"items": null`.
