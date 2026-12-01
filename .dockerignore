@@ -1,0 +1,6 @@
+.git
+.idea
+.env
+*.ipynb
+docs/*.pdf
+docs/*.docx
