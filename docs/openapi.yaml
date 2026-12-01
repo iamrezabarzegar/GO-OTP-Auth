@@ -102,6 +102,18 @@ paths:
                   message:
                     type: string
                     example: "OTP sent successfully"
+        '400':
+          description: Invalid request body or missing phone number
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: More than three code requests for this phone number in ten minutes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
   /auth/verify-otp:
     post:
       summary: Verify an OTP to Login/Register
@@ -119,7 +131,13 @@ paths:
               schema:
                 $ref: '#/components/schemas/AuthResponse'
         '400':
-          description: Invalid OTP or input
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Wrong, already used or expired OTP
           content:
             application/json:
               schema:
@@ -156,6 +174,11 @@ paths:
           schema:
             type: integer
             default: 0
+        - in: query
+          name: q
+          description: Case-insensitive substring of the phone number
+          schema:
+            type: string
       responses:
         '200':
           description: A paginated list of users
