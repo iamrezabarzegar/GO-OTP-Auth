@@ -152,7 +152,6 @@ docs/                    OpenAPI file, Swagger UI (third-party files), the repor
 - Codes are logged, not delivered. Phone numbers are not validated or normalized; a number longer than 20 characters is accepted at request time and fails with 500 at verification.
 - Any signed-in user can list every user. Tokens cannot be revoked before they expire.
 - A malformed user ID returns 500 instead of 400, a search with no matches returns `"items": null`, and the middleware's 401 responses are plain text rather than JSON.
-- The start-up log always prints the documentation address with port 8080, whatever `APP_PORT` is.
 
 ## Report
 
