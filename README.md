@@ -38,7 +38,7 @@ The OpenAPI 3.0 description is in `docs/openapi.yaml`; the service serves it at 
 
 ## Results
 
-I built the service with Go 1.27.5 and ran it on Linux against PostgreSQL 16.16 and Redis 7.0.15 on 11 December 2026, with the migration applied by golang-migrate 4.18.3. The report records an earlier end-to-end run against Redis 7.4.1 and PostgreSQL 15.10 with the same outcomes.
+I built the service with Go 1.27.5 and ran it on Linux against PostgreSQL 16.16 and Redis 7.0.15 on 11 December 2026, with the migration applied by golang-migrate 4.18.3. The report records an earlier end-to-end run against Redis 7.4.1 and PostgreSQL 15.10 with the same outcomes. Later that day I updated pgx, chi and golang.org/x/text to releases without known vulnerabilities and repeated every check below against PostgreSQL 16.16-0ubuntu0.24.04.1) and Redis 7.0.15, with the same results.
 
 | Check | Result |
 |:--|:--|
@@ -63,7 +63,7 @@ which gives $p = 0.074$ per code and $P = 0.75$ after one hour at the measured r
 
 ## Running it
 
-Go 1.23 or later (`go.mod` pins the 1.24.2 toolchain), PostgreSQL (I used 15 and 16) and Redis 7.
+Go 1.26 or later (the Dockerfile builds with Go 1.27), PostgreSQL (I used 15 and 16) and Redis 7.
 
 **With Docker Compose**, from the repository root:
 
