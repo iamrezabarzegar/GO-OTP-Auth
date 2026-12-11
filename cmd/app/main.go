@@ -75,7 +75,7 @@ func main() {
 	// --- Start Server ---
 	serverAddr := fmt.Sprintf(":%s", cfg.AppPort)
 	log.Printf("Server starting on port %s...", cfg.AppPort)
-	log.Println("API documentation available at http://localhost:8080/docs/") // Friendly log message
+	log.Printf("API documentation available at http://localhost:%s/docs/", cfg.AppPort) // Friendly log message
 
 	if err := http.ListenAndServe(serverAddr, r); err != nil {
 		log.Fatalf("failed to start server: %v", err)
